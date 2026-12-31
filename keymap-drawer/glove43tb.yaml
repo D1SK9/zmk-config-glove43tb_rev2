@@ -28,8 +28,8 @@ layers:
   - C
   - V
   - B
-  - Alt+Ctl+Gui+G
-  - Gui+SPACE
+  - '&macro_duet_mac'
+  - '&macro_braces_mac'
   - N
   - M
   - ','
@@ -72,8 +72,8 @@ layers:
   - C
   - V
   - B
-  - Alt+Ctl+G
-  - Alt+SPACE
+  - '&macro_duet_win'
+  - '&macro_braces_win'
   - N
   - M
   - ','
@@ -116,8 +116,8 @@ layers:
   - C
   - V
   - B
-  - '&macro_gemini'
-  - '&macro_NotebookLM'
+  - '&macro_duet_win'
+  - '&macro_braces_win'
   - N
   - M
   - ','
