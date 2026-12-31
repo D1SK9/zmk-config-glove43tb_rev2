@@ -106,18 +106,32 @@
             bindings = <&to L_WORK &out OUT_BLE &bt BT_SEL 4>;
         };
 
-        macro_gemini: macro_gemini {
+        // Claude Duetを開く(Mac)
+        macro_duet_mac: macro_duet_mac {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LC(L) &kp G &kp E &kp M &kp I &kp N &kp I &kp DOT &kp G &kp O &kp O &kp G &kp L &kp E &kp DOT &kp C &kp O &kp M &kp ENTER>;
-            label = "NEW_MACRO";
+            bindings = <&kp LG(L) &kp C &kp L &kp A &kp U &kp D &kp E &kp DOT &kp A &kp I &kp SLASH &kp M &kp E &kp S &kp S &kp A &kp G &kp E &kp S &kp ENTER>;
         };
 
-        macro_NotebookLM: macro_NotebookLM {
+        // Claude Duetを開く(Windows)
+        macro_duet_win: macro_duet_win {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LC(L) &kp N &kp O &kp T &kp E &kp B &kp O &kp O &kp K &kp L &kp M &kp DOT &kp G &kp O &kp O &kp G &kp L &kp E &kp DOT &kp C &kp O &kp M &kp ENTER>;
-            label = "NEW_MACRO";
+            bindings = <&kp LC(L) &kp C &kp L &kp A &kp U &kp D &kp E &kp DOT &kp A &kp I &kp SLASH &kp M &kp E &kp S &kp S &kp A &kp G &kp E &kp S &kp ENTER>;
+        };
+
+        // E()m{} を入力(Mac: US配列。2026-12-31に実機で確認)
+        macro_braces_mac: macro_braces_mac {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(E) &kp LPAR &kp RPAR &kp M &kp LBRC &kp RBRC>;
+        };
+
+        // E()m{} を入力(Windows: JIS配列)
+        macro_braces_win: macro_braces_win {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(E) &kp LS(N8) &kp LS(N9) &kp M &kp LS(RBKT) &kp LS(NUHS)>;
         };
 
         // 自宅Windows用: Winキーでスタートメニュー検索→Claudeデスクトップアプリを起動
@@ -175,7 +189,7 @@
             bindings = <
 &mt TAB Q         &kp W             &kp E         &kp R                  &kp T                                                        &kp Y          &kp U        &kp I               &kp O            &kp P
 &kp A             &hm LEFT_ALT S    &hm LEFT_CONTROL D  &hm LSHFT F      &kp G                     &kp LS(LG(S))          &kp MINUS   &kp H          &hm LSHFT J  &hm LEFT_CONTROL K  &hm LEFT_ALT L   &kp ENTER
-&mt LEFT_SHIFT Z  &kp X             &kp C         &kp V                  &kp B                     &kp LA(LC(LG(G)))      &kp LG(SPACE)  &kp N       &kp M        &kp COMMA           &kp DOT          &kp SLASH
+&mt LEFT_SHIFT Z  &kp X             &kp C         &kp V                  &kp B                     &macro_duet_mac        &macro_braces_mac  &kp N       &kp M        &kp COMMA           &kp DOT          &kp SLASH
 &tog L_MOUSE      &kp LEFT_CONTROL  &kp LEFT_ALT  &lt L_SYSTEM LANG2     &kp LEFT_COMMAND          &lt L_NUM_SYM LANGUAGE_1  &kp BACKSPACE  &lt L_MAC_ARROW SPACE                                      &kp DEL
             >;
 
@@ -187,7 +201,7 @@
             bindings = <
 &mt TAB Q         &kp W             &kp E         &kp R                       &kp T                                                       &kp Y          &kp U        &kp I               &kp O           &kp P
 &kp A             &hm LEFT_ALT S    &hm LEFT_CONTROL D  &hm LSHFT F           &kp G                    &kp LS(LG(S))         &kp MINUS    &kp H          &hm LSHFT J  &hm LEFT_CONTROL K  &hm LEFT_ALT L  &kp ENTER
-&mt LEFT_SHIFT Z  &kp X             &kp C         &kp V                       &kp B                    &kp LA(LC(G))         &kp LA(SPACE)  &kp N        &kp M        &kp COMMA           &kp DOT         &kp SLASH
+&mt LEFT_SHIFT Z  &kp X             &kp C         &kp V                       &kp B                    &macro_duet_win       &macro_braces_win  &kp N        &kp M        &kp COMMA           &kp DOT         &kp SLASH
 &tog L_MOUSE      &kp LEFT_CONTROL  &kp LEFT_ALT  &lt L_SYSTEM INT_MUHENKAN   &kp LEFT_CONTROL         &lt L_NUM_SYM INT_HENKAN  &kp BACKSPACE  &lt L_WIN_ARROW SPACE                                    &kp DEL
             >;
 
@@ -199,7 +213,7 @@
             bindings = <
 &mt TAB Q         &kp W             &kp E         &kp R                       &kp T                                                          &kp Y        &kp U  &kp I      &kp O    &kp P
 &kp A             &kp S             &kp D         &kp F                       &kp G             &kp LS(LG(S))         &kp MINUS              &kp H        &kp J  &kp K      &kp L    &kp ENTER
-&mt LEFT_SHIFT Z  &kp X             &kp C         &kp V                       &kp B             &macro_gemini         &macro_NotebookLM      &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
+&mt LEFT_SHIFT Z  &kp X             &kp C         &kp V                       &kp B             &macro_duet_win       &macro_braces_win      &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
 &tog L_MOUSE      &kp LEFT_CONTROL  &kp LEFT_ALT  &lt L_SYSTEM INT_MUHENKAN   &kp LEFT_CONTROL  &lt L_NUM_SYM INT_HENKAN  &kp BACKSPACE      &lt L_WIN_ARROW SPACE                   &kp DEL
             >;
 
