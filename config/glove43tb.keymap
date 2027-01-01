@@ -132,17 +132,30 @@
         };
 
         // E()m{} を入力(Mac: US配列。2026-12-31に実機で確認)
+        // 先にLANG2(英数)を送るので、かな入力中でも半角で入る。入力後は英数のまま
         macro_braces_mac: macro_braces_mac {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LS(E) &kp LPAR &kp RPAR &kp M &kp LBRC &kp RBRC>;
+            bindings
+                = <&macro_wait_time 100>
+                , <&kp LANG2>
+                , <&macro_wait_time 15>
+                , <&kp LS(E) &kp LPAR &kp RPAR &kp M &kp LBRC &kp RBRC>
+                ;
         };
 
         // E()m{} を入力(Windows: JIS配列)
+        // 先にLANG2(Windowsでは「IMEオフ」キー)を送るので、かな入力中でも半角で入る。入力後はIMEオフのまま
+        // 無変換はGoogle日本語入力の設定によって、未入力時にIMEオフにならないため使わない(GPD4で確認)
         macro_braces_win: macro_braces_win {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LS(E) &kp LS(N8) &kp LS(N9) &kp M &kp LS(RBKT) &kp LS(NUHS)>;
+            bindings
+                = <&macro_wait_time 100>
+                , <&kp LANG2>
+                , <&macro_wait_time 15>
+                , <&kp LS(E) &kp LS(N8) &kp LS(N9) &kp M &kp LS(RBKT) &kp LS(NUHS)>
+                ;
         };
 
         // 自宅Windows用: Winキーでスタートメニュー検索→Claudeデスクトップアプリを起動
