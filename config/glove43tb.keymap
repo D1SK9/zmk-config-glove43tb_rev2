@@ -114,11 +114,21 @@
             bindings = <&kp LC(LS(SPACE))>;
         };
 
-        // Claude Duetを開く(Windows)
+        // Claude Duetを開く(Windows): Win+R(ファイル名を指定して実行)で https://claude.ai/messages を既定のブラウザで開く
+        // ブラウザが前面になくても、どのアプリからでも開ける。JIS配列向け(「:」はUS配列の「'」の位置=SQT)
         macro_duet_win: macro_duet_win {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LC(L) &kp C &kp L &kp A &kp U &kp D &kp E &kp DOT &kp A &kp I &kp SLASH &kp M &kp E &kp S &kp S &kp A &kp G &kp E &kp S &kp ENTER>;
+            bindings
+                = <&macro_wait_time 500>
+                , <&kp LG(R)>
+                , <&macro_wait_time 15>
+                , <&kp H &kp T &kp T &kp P &kp S &kp SQT &kp SLASH &kp SLASH>
+                , <&kp C &kp L &kp A &kp U &kp D &kp E &kp DOT &kp A &kp I &kp SLASH>
+                , <&kp M &kp E &kp S &kp S &kp A &kp G &kp E &kp S>
+                , <&macro_wait_time 100>
+                , <&kp ENTER>
+                ;
         };
 
         // E()m{} を入力(Mac: US配列。2026-12-31に実機で確認)
