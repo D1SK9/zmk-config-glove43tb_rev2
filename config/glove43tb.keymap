@@ -106,11 +106,12 @@
             bindings = <&to L_WORK &out OUT_BLE &bt BT_SEL 4>;
         };
 
-        // Claude Duetを開く(Mac)
+        // Claude Duetを開く(Mac): Duetアプリの「クイック入力を表示」ショートカット Ctrl+Shift+Space を送る
+        // (Duet 設定 > 一般 > キーボードショートカット。2027-01-01にスクリーンショットで確認)
         macro_duet_mac: macro_duet_mac {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LG(L) &kp C &kp L &kp A &kp U &kp D &kp E &kp DOT &kp A &kp I &kp SLASH &kp M &kp E &kp S &kp S &kp A &kp G &kp E &kp S &kp ENTER>;
+            bindings = <&kp LC(LS(SPACE))>;
         };
 
         // Claude Duetを開く(Windows)
